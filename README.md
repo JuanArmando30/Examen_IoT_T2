@@ -15,6 +15,10 @@ Este proyecto nació en la **Práctica 2.5** (entorno local, `http://localhost:8
 | Salud de la API y de RDS | https://vehiculos-juan.duckdns.org/health/db |
 | WebSocket seguro (WSS) | `wss://vehiculos-juan.duckdns.org/ws/vehiculos/{id_vehiculo}` |
 
+> **Cambiar de laboratorio de AWS:** para rehacer el EC2 y el RDS en una cuenta nueva sin perder datos, sigue la guía paso a paso [`deploy/windows/MIGRAR_LABORATORIO.md`](deploy/windows/MIGRAR_LABORATORIO.md). Conserva el dominio, la página y el ESP32.
+>
+> **Mudanza a un servidor Linux (por ejemplo, Oracle Cloud Always Free):** está en [`deploy/linux/README.md`](deploy/linux/README.md).
+
 ### Cómo está publicada
 
 ```
@@ -29,19 +33,19 @@ Cliente ──HTTPS/WSS (443)──► Caddy ──► Uvicorn (127.0.0.1:8000) 
 - **Amazon RDS** solo acepta el puerto 3306 desde el grupo de seguridad de la instancia EC2.
 - Dos **tareas programadas de Windows** (`VehiculoAPI` y `VehiculoCaddy`) arrancan con el servidor y se reinician solas si fallan, así que la API sigue funcionando aunque se cierre cualquier sesión.
 
-Los archivos de despliegue están en la carpeta `deploy/` (`deploy/windows/registrar_tareas.ps1` y `deploy/Caddyfile.example`). El `.env` solo existe en el servidor y nunca se sube a GitHub.
+Los archivos de despliegue están en la carpeta `deploy/`: `deploy/windows/instalar_servidor.ps1` (entorno, Caddy, firewall y tareas programadas), `deploy/windows/Caddyfile`, `deploy/actualizar_servidor.ps1` y `deploy/diagnostico_servidor.ps1`. El `.env` solo existe en el servidor y nunca se sube a GitHub.
 
 ### Instalar en el servidor (resumen)
 
 ```powershell
-git clone https://github.com/JuanArmando30/vehiculo_oit.git C:\vehiculo_oit
-cd C:\vehiculo_oit
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-# crear C:\vehiculo_oit\.env con los datos de RDS y claves nuevas
-.\.venv\Scripts\python.exe -m app.db.verificar_procedimientos
-powershell -ExecutionPolicy Bypass -File .\deploy\windows\registrar_tareas.ps1
+git clone https://github.com/JuanArmando30/Examen_IoT_T2.git C:\vehiculo_oit
+# copiar C:\vehiculo_oit\.env (datos del RDS y claves)
+powershell -ExecutionPolicy Bypass -File C:\vehiculo_oit\deploy\windows\instalar_servidor.ps1
+# con datos de un servidor anterior:
+C:\vehiculo_oit\.venv\Scripts\python.exe -m app.db.respaldo restaurar respaldos\<archivo>.sql
 ```
+
+Guía completa con la consola de AWS: [`deploy/windows/MIGRAR_LABORATORIO.md`](deploy/windows/MIGRAR_LABORATORIO.md).
 
 ### Actualizar el servidor después de un cambio (sin copiar archivos)
 

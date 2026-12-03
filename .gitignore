@@ -9,3 +9,6 @@ __pycache__/
 *.log
 # Exportaciones de diagnóstico de RDS (solo en el servidor)
 diagnostico/
+
+# Respaldos completos de la base (contienen TODOS los datos)
+respaldos/

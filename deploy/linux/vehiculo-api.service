@@ -1,0 +1,22 @@
+# Servicio de la API (lo instala deploy/linux/instalar_servidor.sh, que cambia
+# __USUARIO__ y __DIR__). Equivale a la tarea programada VehiculoAPI de Windows.
+[Unit]
+Description=API Vehiculos IoT (FastAPI + Uvicorn)
+After=network-online.target mysql.service
+Wants=network-online.target mysql.service
+
+[Service]
+Type=simple
+User=__USUARIO__
+WorkingDirectory=__DIR__
+# UN solo proceso: las reservas de invitado, las DEMO en curso y los WebSocket viven en memoria.
+# Solo escucha en la propia máquina; Caddy recibe HTTPS/WSS y reenvía aquí.
+ExecStart=__DIR__/.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

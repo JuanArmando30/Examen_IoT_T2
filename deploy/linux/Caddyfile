@@ -1,0 +1,6 @@
+# Caddy: HTTPS y WSS con certificado automático (Let's Encrypt) y reenvío a Uvicorn.
+# deploy/linux/instalar_servidor.sh cambia __DOMINIO__ y lo copia a /etc/caddy/Caddyfile.
+# HTTP (80) se redirige solo a HTTPS (443). Los WebSocket pasan sin configuración extra.
+__DOMINIO__ {
+	reverse_proxy 127.0.0.1:8000
+}
