@@ -154,6 +154,7 @@ copy .env.example .env
 | `DB_USER` / `DB_PASSWORD` | Usuario y contraseña de MySQL |
 | `API_KEY_OPERADOR` | Clave para crear, actualizar y controlar (movimientos y DEMO) |
 | `API_KEY_ADMIN` | Clave para además eliminar registros |
+| `GEMINI_API_KEY` | (Opcional) Clave de Google AI Studio para el **modo Voz con IA**. Sin ella el modo Voz usa su intérprete local |
 
 Las dos claves de la API deben tener al menos 12 caracteres y ser distintas. Puedes generarlas así:
 ```powershell
@@ -269,6 +270,15 @@ Reglas de seguridad de la DEMO:
 
 Con los datos de ejemplo del proyecto la DEMO dura alrededor de 12 segundos (8 movimientos).
 
+### Voz con IA (Gemini)
+`POST /vehiculos/{id}/voz/interpretar {texto, anterior}` manda la frase y el catálogo activo de la unidad a **Google Gemini** (REST, sin dependencias nuevas) y devuelve `{accion: mover|detener|demo|nada, pasos:[{codigo, nombre, segundos}], respuesta}`.
+
+- La IA solo **propone**: el servidor descarta códigos fuera del catálogo (para un invitado, fuera de su reserva), DETENER, más de 8 pasos o más de 10 s por paso. La página ejecuta cada paso con `POST /movimientos` (mismo historial, con `origen = WEB_VOZ_IA`).
+- DETENER nunca pasa por la IA: la página lo resuelve al instante.
+- Si el modelo principal no responde, se queda sin cuota (429) o no existe, se usa `GEMINI_MODELO_RESPALDO`; si todo falla responde 503 y la página usa su intérprete local.
+- Misma autorización que mover; `VOZ_IA_POR_MINUTO` frases por minuto y persona.
+- A Google solo viaja la frase y la lista de comandos. En el plan gratuito Google puede usar ese contenido para mejorar sus productos.
+
 ### Historial
 `GET /vehiculos/{id}/historial` devuelve **como máximo 10** movimientos individuales, del más reciente al más antiguo. Si hay menos de 10, devuelve los que existan; si no hay ninguno, devuelve una lista vacía (200); si el vehículo no existe, 404. El historial completo se conserva en RDS.
 
@@ -293,6 +303,7 @@ La guía de la práctica pide **GET para consultar** y **POST para escribir, act
 | POST | `/vehiculos/{id}/estado` | Cambia `conectado` (sin tocar el historial) | `sp_actualizar_estado` |
 | GET | `/vehiculos/{id}/historial` | Últimos 10 movimientos individuales | `sp_obtener_historial` |
 | POST | `/vehiculos/{id}/movimientos` | **Movimiento individual** | `sp_actualizar_estado` + `sp_registrar_historial` |
+| POST | `/vehiculos/{id}/voz/interpretar` | **Voz con IA**: interpreta una orden libre con Gemini y devuelve un plan validado (no mueve nada) | `sp_obtener_comandos_vehiculo` |
 | GET | `/vehiculos/{id}/demos` | Lista las DEMO | `sp_obtener_demos` |
 | POST | `/vehiculos/{id}/demos` | Crea una DEMO | `sp_crear_demo` |
 | POST | `/vehiculos/{id}/demos/{id_demo}/actualizar` | Actualiza una DEMO | `sp_actualizar_demo` |

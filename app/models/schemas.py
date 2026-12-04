@@ -705,3 +705,29 @@ class SecretoDispositivoOut(BaseModel):
     id_vehiculo: int
     id_credencial: int
     secreto: str = Field(description="Se muestra UNA sola vez: va en secretos.h del firmware.")
+
+
+class VozSolicitud(BaseModel):
+    """Orden hablada (o escrita) para el modo Voz con IA."""
+
+    texto: str = Field(min_length=1, max_length=300, description="Lo que dijo la persona (sin la palabra clave).")
+    anterior: List[int] = Field(default_factory=list, max_length=8,
+                                description="Códigos del último plan ejecutado (para «otra vez», «al revés»).")
+
+    model_config = ConfigDict(json_schema_extra={"examples": [
+        {"texto": "haz el movimiento contrario a reversa", "anterior": []},
+    ]})
+
+
+class PasoVozOut(BaseModel):
+    codigo: int
+    nombre: str
+    segundos: Optional[float] = None
+
+
+class VozInterpretacionOut(BaseModel):
+    accion: Literal["mover", "detener", "demo", "nada"]
+    pasos: List[PasoVozOut]
+    respuesta: str
+    modelo: str
+    ms: int

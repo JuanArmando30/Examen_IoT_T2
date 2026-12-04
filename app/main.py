@@ -7,7 +7,8 @@ from fastapi.responses import JSONResponse
 
 from app.api.documentacion import ETIQUETAS
 from app.api.routes import (
-    admin, auth, comandos, control, demos, estado, historial, invitado, movimientos, sistema, vehiculos, ws,
+    admin, auth, comandos, control, demos, estado, historial, invitado, movimientos, sistema, vehiculos, voz,
+    ws,
 )
 from app.contenedor import Contenedor
 from app.core.config import origenes_cors
@@ -121,7 +122,7 @@ def crear_app(fabrica_contenedor=Contenedor):
         )
 
     for modulo in (sistema, auth, invitado, vehiculos, comandos, estado, historial,
-                   movimientos, demos, control, admin, ws):
+                   movimientos, voz, demos, control, admin, ws):
         app.include_router(modulo.router)
 
     return app

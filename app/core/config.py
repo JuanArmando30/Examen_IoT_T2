@@ -216,3 +216,51 @@ class AuthSettings:
             lectura_abierta=os.getenv("LECTURA_ABIERTA", "false").strip().lower() in VERDADERO,
             ws_abierto=os.getenv("WS_ABIERTO", "false").strip().lower() in VERDADERO,
         )
+
+
+PENSAMIENTOS_GEMINI = {"minimal", "low", "medium", "high"}
+
+
+@dataclass(frozen=True)
+class VozIASettings:
+    """Modo Voz con IA (Google Gemini). La clave vive SOLO aquí (.env del servidor),
+    nunca en el frontend. Sin GEMINI_API_KEY la ruta responde 503 y la página usa
+    su intérprete local.
+
+    - GEMINI_MODELO / GEMINI_MODELO_RESPALDO: el respaldo se usa si el principal
+      no responde, se queda sin cuota (429) o no existe (404).
+    - GEMINI_PENSAMIENTO: minimal | low | medium | high. Más pensamiento = más
+      listo pero más lento; para voz conviene low.
+    - GEMINI_TIMEOUT_S: tiempo máximo por intento.
+    - VOZ_IA_POR_MINUTO: frases por minuto y por persona (cuida la cuota gratuita).
+    """
+
+    api_key: str = field(repr=False, default="")
+    modelo: str = "gemini-4-hydrogen"
+    modelo_respaldo: str = "gemini-3.5-flash-lite"
+    pensamiento: str = "low"
+    timeout_s: int = 12
+    por_minuto: int = 15
+
+    @property
+    def configurado(self):
+        return bool(self.api_key)
+
+    @classmethod
+    def from_env(cls):
+        pensamiento = os.getenv("GEMINI_PENSAMIENTO", "low").strip().lower()
+        if pensamiento not in PENSAMIENTOS_GEMINI:
+            raise ValueError("GEMINI_PENSAMIENTO debe ser minimal, low, medium o high.")
+        modelo = os.getenv("GEMINI_MODELO", "").strip() or cls.modelo
+        respaldo = os.getenv("GEMINI_MODELO_RESPALDO", "").strip() or cls.modelo_respaldo
+        for nombre, valor in (("GEMINI_MODELO", modelo), ("GEMINI_MODELO_RESPALDO", respaldo)):
+            if not all(c.isalnum() or c in "-._" for c in valor):
+                raise ValueError(f"{nombre} no es un nombre de modelo válido.")
+        return cls(
+            api_key=os.getenv("GEMINI_API_KEY", "").strip(),
+            modelo=modelo,
+            modelo_respaldo=respaldo,
+            pensamiento=pensamiento,
+            timeout_s=_entero("GEMINI_TIMEOUT_S", 12, 3, 60),
+            por_minuto=_entero("VOZ_IA_POR_MINUTO", 15, 1, 120),
+        )

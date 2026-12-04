@@ -214,7 +214,9 @@ def test_las_rutas_previas_siguen_en_swagger(cliente):
     invitado = sum(len(v) for k, v in rutas.items() if k.startswith("/invitado"))
     # Etapa 7: +3 /admin (exhibición) y 5 /invitado
     # Etapa 8: +3 /admin (dispositivo) y POST /ws/ticket · Ajustes: +1 bloqueo de movimientos, +1 eliminar baja
-    assert nuevas == 31 and sesion == 16 and invitado == 5 and operaciones == 28 + 1 + 31 + 16 + 5 + 1
+    # Voz con IA: +1 POST /vehiculos/{id}/voz/interpretar
+    assert nuevas == 31 and sesion == 16 and invitado == 5 and operaciones == 28 + 1 + 31 + 16 + 5 + 1 + 1
+    assert "/vehiculos/{id_vehiculo}/voz/interpretar" in rutas
 
 
 def test_repositorio_falso_no_v009_por_defecto_es_coherente():

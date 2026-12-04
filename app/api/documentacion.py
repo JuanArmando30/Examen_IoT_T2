@@ -15,6 +15,7 @@ TAG_SESION = "Sesión"
 TAG_MIS = "Mis vehículos"
 TAG_INVITADO = "Invitado"
 TAG_TIEMPO_REAL = "Tiempo real"
+TAG_VOZ_IA = "Voz con IA"
 
 ETIQUETAS = [
     {"name": TAG_SESION,
@@ -36,6 +37,10 @@ ETIQUETAS = [
                     "token de un administrador (o, en transición, la clave X-API-Key de "
                     "administrador). Responde "
                     "503 si la base aún no tiene las migraciones V001–V009. SP de V009."},
+    {"name": TAG_VOZ_IA,
+     "description": "Modo Voz con IA: interpreta una orden libre con Google Gemini y devuelve un plan "
+                    "validado contra el catálogo de la unidad. No mueve nada: la página envía cada paso "
+                    "por Movimiento individual. Requiere GEMINI_API_KEY en .env."},
     {"name": TAG_SISTEMA, "description": "Comprobación del servicio y de RDS."},
     {"name": TAG_VEHICULOS,
      "description": "CRUD de vehículos. SP: sp_crear_vehiculo, "
@@ -97,3 +102,6 @@ R503_SESION = {503: _r("Inicio de sesión no configurado (TOKEN_SECRETO), base s
                        "migración V010 o Amazon RDS no disponible.")}
 SESION = {**R400, **R401, **R422, **R429, **R500, **R503_SESION}
 SESION_PRIVADA = {**R400, **R401, **R403, **R404, **R409, **R422, **R429, **R500, **R503_SESION}
+R503_VOZ = {503: _r("Voz con IA no configurada (GEMINI_API_KEY) o la IA no respondió; "
+                     "la página usa su intérprete local.")}
+VOZ_IA = {**R401, **R403, **R404, **R409, **R422, **R429, **R500, **R503_VOZ}
