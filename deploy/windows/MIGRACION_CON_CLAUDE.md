@@ -2,7 +2,7 @@
 
 > **Para Juan (cómo usar este archivo):** abre la app de escritorio de Claude, activa el control de la computadora y el navegador, empieza una conversación nueva y escribe:
 >
-> *«Lee `C:\Users\Juana\OneDrive\Documentos\9no Semestre\Implementación De Soluciones IoT\vehiculos_iot_remoto\deploy\windows\MIGRACION_CON_CLAUDE.md` y hazme la migración siguiendo sus reglas. Yo estoy aquí para iniciar sesión y escribir las contraseñas.»*
+> *«Lee `C:\Users\Juana\OneDrive\Documentos\9no Semestre\Implementación De Soluciones IoT\Proyecto Excavadora IoT\backend\deploy\windows\MIGRACION_CON_CLAUDE.md` y hazme la migración siguiendo sus reglas. Yo estoy aquí para iniciar sesión y escribir las contraseñas.»*
 >
 > Quédate frente a la computadora: Claude te pedirá que inicies sesión (AWS Academy y DuckDNS), que escribas las contraseñas y que confirmes antes de los pasos importantes.
 
@@ -25,14 +25,14 @@ ESP32 ─────────────────WSS 443─────�
 | IP actual del dominio (laboratorio viejo) | `34.193.82.50`. Al 7-dic-2026 el servidor **no responde**: el laboratorio viejo parece apagado o vencido |
 | Repositorio del backend | `https://github.com/JuanArmando30/Examen_IoT_T2.git` (rama `main`) |
 | Página (no se toca) | `https://juanarmando30.github.io/control-iot-excavadora/` |
-| Carpeta del backend en esta PC | `C:\Users\Juana\OneDrive\Documentos\9no Semestre\Implementación De Soluciones IoT\vehiculos_iot_remoto` |
-| Respaldo de datos en esta PC | `...\vehiculos_iot_remoto\respaldos\vehiculo_iot_20261203_183614.sql` (3-dic-2026) |
+| Carpeta del backend en esta PC | `C:\Users\Juana\OneDrive\Documentos\9no Semestre\Implementación De Soluciones IoT\Proyecto Excavadora IoT\backend` |
+| Respaldo de datos en esta PC | `...\Proyecto Excavadora IoT\backend\respaldos\vehiculo_iot_20261203_183614.sql` (3-dic-2026) |
 | En el EC2 nuevo | proyecto en `C:\vehiculo_oit`, Caddy en `C:\caddy`, tareas programadas `VehiculoAPI` y `VehiculoCaddy` |
 | Región AWS | `us-east-1` (N. Virginia) |
 | Nombres de recursos | `sg-web-vehiculos`, `sg-rds-vehiculos`, `vehiculos-iot-db`, `WebServer-vehiculos`, base `vehiculo_iot` |
 | Variables del `.env` | `DB_HOST DB_PORT DB_NAME DB_USER DB_PASSWORD API_KEY_OPERADOR API_KEY_ADMIN CONTROL_ABIERTO CORS_ORIGINS TOKEN_SECRETO TOKEN_ACCESO_MIN TOKEN_RENOVACION_DIAS LECTURA_ABIERTA WS_ABIERTO CLAVE_API_HABILITADA GEMINI_API_KEY` (y quizá `DB_MIGRA_USER DB_MIGRA_PASSWORD`) |
 
-**Herramientas preparadas** (en `vehiculos_iot_remoto\deploy\`):
+**Herramientas preparadas** (en `Proyecto Excavadora IoT\backend\deploy\`):
 
 | Archivo | Dónde se ejecuta | Para qué |
 |---|---|---|
@@ -65,7 +65,7 @@ ESP32 ─────────────────WSS 443─────�
    - Si un script del proyecto falla de una forma que no está en la tabla de problemas, detente y repórtalo con el mensaje exacto.
 5. **Migraciones.** `migrar aplicar` solo con `--respaldo <archivo>` y después de un `migrar probar` correcto.
 6. **Inicios de sesión.** En AWS Academy, DuckDNS y cualquier pantalla de login o MFA, **detente y pide a Juan** que inicie sesión.
-7. **Registro de avance.** Al terminar cada fase, agrega unas líneas a `...\vehiculos_iot_remoto\diagnostico\migracion_<AAAAMMDD>.md` (esa carpeta está fuera de git): qué se hizo y los identificadores **no secretos** (endpoint del RDS, Elastic IP, ID de la instancia, IDs de los grupos). Si la sesión se corta, retoma desde ahí.
+7. **Registro de avance.** Al terminar cada fase, agrega unas líneas a `...\Proyecto Excavadora IoT\backend\diagnostico\migracion_<AAAAMMDD>.md` (esa carpeta está fuera de git): qué se hizo y los identificadores **no secretos** (endpoint del RDS, Elastic IP, ID de la instancia, IDs de los grupos). Si la sesión se corta, retoma desde ahí.
 8. **Herramientas.**
    - Navegador: consola de AWS, página de AWS Academy y DuckDNS.
    - Control de la computadora: el **Escritorio remoto** (`mstsc`), el Explorador de archivos y PowerShell de esta PC.
@@ -166,7 +166,7 @@ Después:
 2. Juan inicia sesión en <https://www.duckdns.org>. En **vehiculos-juan**, escribe la **Elastic IP** nueva y pulsa **update ip**.
 3. **Desde esta PC** (espera 1 a 5 minutos y repite si el DNS aún no cambia):
    ```powershell
-   cd "C:\Users\Juana\OneDrive\Documentos\9no Semestre\Implementación De Soluciones IoT\vehiculos_iot_remoto"
+   cd "C:\Users\Juana\OneDrive\Documentos\9no Semestre\Implementación De Soluciones IoT\Proyecto Excavadora IoT\backend"
    powershell -ExecutionPolicy Bypass -File deploy\verificar_migracion.ps1 -IpEsperada <ELASTIC_IP>
    ```
    Debe terminar en **«Todo bien: el servidor nuevo está listo.»**
