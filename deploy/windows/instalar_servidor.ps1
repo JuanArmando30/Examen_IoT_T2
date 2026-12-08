@@ -92,8 +92,12 @@ if (-not (Test-Path $caddy)) {
 $caddyfile = Join-Path $CaddyDir "Caddyfile"
 $plantilla = Get-Content (Join-Path $ProyectoDir "deploy\windows\Caddyfile") -Raw
 [IO.File]::WriteAllText($caddyfile, $plantilla.Replace("__DOMINIO__", $Dominio), (New-Object Text.UTF8Encoding($false)))
+# Caddy escribe su log (nivel info) en stderr: en Windows PowerShell 5.1, con "Stop", eso se vuelve
+# un error fatal (NativeCommandError). Solo aquí se usa "Continue" y se juzga por el código de salida.
+$eapAntes = $ErrorActionPreference; $ErrorActionPreference = "Continue"
 & $caddy validate --config $caddyfile --adapter caddyfile 2>$null | Out-Null
-if ($LASTEXITCODE -ne 0) { Falla "El Caddyfile no es válido ($caddyfile)" }
+$codigoCaddy = $LASTEXITCODE; $ErrorActionPreference = $eapAntes
+if ($codigoCaddy -ne 0) { Falla "El Caddyfile no es válido ($caddyfile)" }
 Ok ("Caddyfile listo · " + (& $caddy version).Split(" ")[0])
 
 # --- 5. Firewall de Windows ----------------------------------------------------------
