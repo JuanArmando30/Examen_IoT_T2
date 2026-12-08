@@ -37,8 +37,11 @@ SIGNIFICADOS = {
     "GIRAR_DERECHA": "gira toda la excavadora (las orugas) hacia la DERECHA.",
     "SUBIR_BRAZO": "LEVANTA el brazo (pluma).",
     "BAJAR_BRAZO": "BAJA el brazo (pluma).",
-    "GIRAR_PALA_IZQUIERDA": "gira la pala (cucharón) hacia la IZQUIERDA.",
-    "GIRAR_PALA_DERECHA": "gira la pala (cucharón) hacia la DERECHA.",
+    # En el carrito físico estas dos órdenes giran la CABINA (la torre), no una pala.
+    "GIRAR_PALA_IZQUIERDA": "gira la CABINA (la parte de arriba con el brazo) hacia la IZQUIERDA; "
+                            "las orugas no se mueven.",
+    "GIRAR_PALA_DERECHA": "gira la CABINA (la parte de arriba con el brazo) hacia la DERECHA; "
+                          "las orugas no se mueven.",
     "LUZ": "ALTERNA las luces (si están prendidas las apaga y viceversa). Sin duración.",
     "SONIDO": "toca el claxon (un pitido corto). Sin duración.",
     "ENCENDER_APAGAR": "ALTERNA el encendido de la excavadora (prender/apagar el motor). Sin duración.",
@@ -85,8 +88,11 @@ Reglas:
    "date la vuelta" = girar (si no dice a qué lado, a la DERECHA); "pita" = SONIDO;
    "ilumina" = LUZ; "cava/excava" = bajar el brazo y luego subirlo;
    "saluda" = SONIDO; "patrás" = RETROCEDER; "palante" = AVANZAR.
-   Izquierda/derecha sin decir "pala" se refieren a GIRAR el vehículo; con "pala",
-   "cucharón" o "garra" se refieren a la pala.
+   Izquierda/derecha sin decir a qué parte se refieren a GIRAR todo el vehículo
+   (GIRAR_IZQUIERDA/GIRAR_DERECHA). Con "cabina", "torre", "torreta", "caseta" o
+   "la parte de arriba" se refieren a GIRAR_PALA_IZQUIERDA/GIRAR_PALA_DERECHA, que
+   giran la CABINA. Este carrito no tiene pala que se abra o cierre: si dicen "pala",
+   "cucharón" o "garra" con izquierda/derecha, también es girar la cabina.
 3. Secuencias: respeta el orden ("avanza y luego gira a la izquierda" = 2 pasos).
    "dos veces"/"tres veces" repite el paso. Máximo {max_pasos} pasos.
 4. "segundos": SOLO si el usuario pide una duración ("avanza 3 segundos", "un ratito" ≈ 1,
